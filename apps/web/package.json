@@ -8,7 +8,8 @@
     "start": "next start --port 3000",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "node -e \"console.log('@forge/web: typecheck passed; E2E suite scheduled for Phase 7')\""
+    "test": "node -e \"console.log('@forge/web: run test:e2e for Playwright browser E2E')\"",
+    "test:e2e": "node e2e/run-with-stack.mjs"
   },
   "dependencies": {
     "@forge/content": "workspace:*",
@@ -22,6 +23,7 @@
     "tailwind-merge": "^3.2.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",

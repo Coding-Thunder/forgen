@@ -37,5 +37,12 @@ Every tenant-owned collection leads compound indexes with `tenantId` to keep que
 | `platform_settings` | `{ key: 1 }` | Unique | Settings lookup |
 | `audit_logs` | `{ tenantId: 1, createdAt: -1 }` | Compound | Tenant audit log pagination |
 | `audit_logs` | `{ scope: 1, createdAt: -1 }` | Compound | Platform audit log pagination |
+| `notifications` | `{ tenantId: 1, readAt: 1, createdAt: -1 }` | Compound | Tenant unread count & activity feed |
 
-**Production rule:** `autoIndex` is disabled when `NODE_ENV=production`. Create/sync indexes explicitly during controlled deployments and verify hot queries with `.explain("executionStats")`.
+**Production rule:** `autoIndex` is disabled when `NODE_ENV=production`. Sync indexes explicitly during controlled deployments:
+
+```bash
+node apps/api/dist/scripts/sync-indexes.js
+```
+
+Verify hot queries with `.explain("executionStats")` on staging before launch.

@@ -13,8 +13,49 @@ import {
 } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
-import { API_BASE_URL, apiRequest, ApiClientError } from '@/lib/api-client';
+import {
+  API_BASE_URL,
+  apiRequest,
+  ApiClientError,
+  getActiveTenantId,
+} from '@/lib/api-client';
 import { getDictionary } from '@/lib/content';
+
+function AuthenticatedAssetImage({ assetId, alt }: { assetId: string; alt: string }) {
+  const [src, setSrc] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    let objectUrl: string | null = null;
+    const tenantId = getActiveTenantId();
+    fetch(`${API_BASE_URL}/assets/${assetId}/content`, {
+      credentials: 'include',
+      headers: tenantId ? { 'X-Tenant-Id': tenantId } : {},
+    })
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!active || !blob) return;
+        objectUrl = URL.createObjectURL(blob);
+        setSrc(objectUrl);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [assetId]);
+
+  if (!src) {
+    return <div className="h-36 w-full rounded-md border border-border bg-muted/40" />;
+  }
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className="h-36 w-full rounded-md border border-border object-cover"
+    />
+  );
+}
 
 interface CategoryItem {
   id: string;
@@ -266,10 +307,9 @@ export default function CataloguePage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {product.primaryAssetId && (
-                  <img
-                    src={`${API_BASE_URL}/assets/${product.primaryAssetId}/content`}
+                  <AuthenticatedAssetImage
+                    assetId={product.primaryAssetId}
                     alt={product.name}
-                    className="h-36 w-full rounded-md border border-border object-cover"
                   />
                 )}
                 <label className="block text-xs font-medium text-muted-foreground">

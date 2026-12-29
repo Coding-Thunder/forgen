@@ -42,7 +42,7 @@ export class CreditsService {
             version: 0,
           },
         },
-        { upsert: true, new: true, session },
+        { upsert: true, returnDocument: 'after', session },
       )
       .exec();
     return updated;
@@ -124,7 +124,7 @@ export class CreditsService {
               version: 1,
             },
           },
-          { new: true, session },
+          { returnDocument: 'after', session },
         )
         .exec();
 
@@ -185,7 +185,7 @@ export class CreditsService {
               version: 1,
             },
           },
-          { new: true, session },
+          { returnDocument: 'after', session },
         )
         .exec();
 
@@ -248,7 +248,7 @@ export class CreditsService {
               version: 1,
             },
           },
-          { new: true, session },
+          { returnDocument: 'after', session },
         )
         .exec();
 
@@ -311,7 +311,7 @@ export class CreditsService {
               version: 1,
             },
           },
-          { new: true, session },
+          { returnDocument: 'after', session },
         )
         .exec();
 

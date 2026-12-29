@@ -197,7 +197,7 @@ export class VisualizationEngineService {
           status: { $in: [JOB_STATUSES.PENDING, JOB_STATUSES.QUEUED] },
         },
         { $set: { status: JOB_STATUSES.CANCELLED, completedAt: new Date() } },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .exec();
 
@@ -246,7 +246,7 @@ export class VisualizationEngineService {
           },
           $inc: { attempts: 1 },
         },
-        { sort: { nextRunAt: 1 }, new: true },
+        { sort: { nextRunAt: 1 }, returnDocument: 'after' },
       )
       .exec();
   }
@@ -268,7 +268,7 @@ export class VisualizationEngineService {
           },
           $inc: { attempts: 1 },
         },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .exec();
 

@@ -171,7 +171,7 @@ export class TenantsService {
     if (dto.accentColor !== undefined) updates['branding.accentColor'] = dto.accentColor;
 
     const updated = await this.tenantModel
-      .findByIdAndUpdate(ctx.tenantId, { $set: updates }, { new: true, runValidators: true })
+      .findByIdAndUpdate(ctx.tenantId, { $set: updates }, { returnDocument: 'after', runValidators: true })
       .lean()
       .exec();
 

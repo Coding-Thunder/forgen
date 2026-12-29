@@ -97,7 +97,7 @@ export class AdminService {
       throw new AppError(ERROR_CODES.BAD_REQUEST, 'Invalid tenantId', HttpStatus.BAD_REQUEST);
     }
     const updated = await this.tenantModel
-      .findByIdAndUpdate(tenantId, { $set: { status } }, { new: true })
+      .findByIdAndUpdate(tenantId, { $set: { status } }, { returnDocument: 'after' })
       .lean()
       .exec();
     if (!updated) {
@@ -251,7 +251,7 @@ export class AdminService {
             updatedByUserId: new Types.ObjectId(adminUserId),
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean()
       .exec();
@@ -298,7 +298,7 @@ export class AdminService {
             updatedByUserId: new Types.ObjectId(adminUserId),
           },
         },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean()
       .exec();

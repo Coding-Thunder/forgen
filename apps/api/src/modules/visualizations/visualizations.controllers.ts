@@ -135,6 +135,7 @@ export class PublicVisualizationsController {
       req.header(CUSTOMER_SESSION_HEADER)?.trim(),
     );
     res.setHeader('Content-Type', result.meta.mimeType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Cache-Control', 'private, max-age=300');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.status(HttpStatus.OK).send(Buffer.from(result.bytes));
@@ -180,6 +181,7 @@ export class PublicShareController {
     const shared = await this.engine.getSharedVisualization(token);
     const result = await this.storage.getObject(shared.tenantId, shared.storageKey);
     res.setHeader('Content-Type', result.meta.mimeType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.status(HttpStatus.OK).send(Buffer.from(result.bytes));

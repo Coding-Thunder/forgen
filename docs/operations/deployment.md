@@ -16,6 +16,7 @@
 - Exact `CORS_ALLOWED_ORIGINS` (no wildcards)
 - Confirm MongoDB Atlas tier & storage cap before enabling `STORAGE_DRIVER=gridfs`
 - Keep `AI_DEFAULT_PROVIDER=mock` until Gemini billing & `GEMINI_API_KEY` are explicitly approved
+- Run `node apps/api/dist/scripts/sync-indexes.js` once before accepting traffic (`autoIndex` is disabled in production)
 - Run `node apps/api/dist/scripts/seed-categories.js` once to seed global categories
 - Run `ADMIN_BOOTSTRAP_EMAIL=... ADMIN_BOOTSTRAP_PASSWORD=... node apps/api/dist/scripts/bootstrap-admin.js` once to create the first super-admin (never hardcode credentials)
 

@@ -167,7 +167,7 @@ export abstract class BaseTenantScopedRepository<T extends TenantOwnedDocument> 
     const query = this.model.findOneAndUpdate(
       this.tenantFilter(ctx, { _id: new Types.ObjectId(id) } as QueryFilter<T>),
       sanitizeUpdatePayload(update) as UpdateQuery<HydratedDocument<T>>,
-      { new: true, runValidators: true, session: options?.session },
+      { returnDocument: 'after', runValidators: true, session: options?.session },
     );
     return query.exec() as Promise<HydratedDocument<T> | null>;
   }

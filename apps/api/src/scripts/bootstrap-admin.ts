@@ -39,7 +39,7 @@ async function main() {
         },
         $inc: { tokenVersion: 1 },
       },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     ).exec();
 
     process.stdout.write(

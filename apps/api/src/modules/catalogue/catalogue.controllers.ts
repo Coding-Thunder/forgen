@@ -167,6 +167,7 @@ export class AssetsController {
   ) {
     const result = await this.catalogue.readAssetBytes(ctx, assetId);
     res.setHeader('Content-Type', result.meta.mimeType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Cache-Control', 'private, max-age=300');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.status(HttpStatus.OK).send(Buffer.from(result.bytes));
@@ -193,6 +194,7 @@ export class RoomsController {
   ) {
     const result = await this.customerFlow.readTenantRoomBytes(ctx, roomId);
     res.setHeader('Content-Type', result.meta.mimeType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Cache-Control', 'private, max-age=300');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.status(HttpStatus.OK).send(Buffer.from(result.bytes));
@@ -315,6 +317,7 @@ export class PublicVisualizerController {
     const tenantId = await this.resolveActiveTenantId(tenantSlug);
     const result = await this.catalogue.readPublicAssetBytes(tenantId, assetId);
     res.setHeader('Content-Type', result.meta.mimeType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.status(HttpStatus.OK).send(Buffer.from(result.bytes));

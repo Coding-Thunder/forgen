@@ -76,7 +76,7 @@ export class NotificationsService {
           tenantId: new Types.ObjectId(ctx.tenantId),
         },
         { $set: { readAt: new Date() } },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .lean()
       .exec();
