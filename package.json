@@ -1,0 +1,26 @@
+{
+  "name": "forge",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22 <23",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:packages": "pnpm --filter \"@forge/*\" build",
+    "build:api": "pnpm --filter @forge/api build",
+    "build:web": "pnpm --filter @forge/web build",
+    "dev:api": "pnpm --filter @forge/api dev",
+    "dev:web": "pnpm --filter @forge/web dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": ">=8.5.35"
+    }
+  }
+}
