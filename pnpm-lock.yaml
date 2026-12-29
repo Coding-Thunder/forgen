@@ -9,7 +9,78 @@ overrides:
 
 importers:
 
-  .: {}
+  .:
+    dependencies:
+      '@forge/content':
+        specifier: workspace:*
+        version: link:packages/content
+      '@forge/shared':
+        specifier: workspace:*
+        version: link:packages/shared
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+      clsx:
+        specifier: ^2.1.1
+        version: 2.1.1
+      dotenv:
+        specifier: ^16.5.0
+        version: 16.6.1
+      jose:
+        specifier: ^6.3.1
+        version: 6.3.1
+      lucide-react:
+        specifier: ^0.487.0
+        version: 0.487.0(react@19.3.1)
+      mongoose:
+        specifier: ^9.13.7
+        version: 9.13.7
+      next:
+        specifier: ^15.3.2
+        version: 15.5.31(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.1.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.1.0
+        version: 19.3.1(react@19.3.1)
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.8)
+      tailwind-merge:
+        specifier: ^3.2.0
+        version: 3.7.3
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.59.0
+        version: 1.66.1
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.8
+      '@types/react':
+        specifier: ^19.1.2
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.1.2
+        version: 19.3.0(@types/react@19.3.4)
+      autoprefixer:
+        specifier: ^10.4.21
+        version: 10.7.1(postcss@8.5.35)
+      postcss:
+        specifier: '>=8.5.35'
+        version: 8.5.35
+      tailwindcss:
+        specifier: ^3.4.17
+        version: 3.4.19(tsx@4.23.16)
+      tsx:
+        specifier: ^4.19.4
+        version: 4.23.16
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
 
   apps/api:
     dependencies:
@@ -1059,6 +1130,9 @@ packages:
     resolution: {integrity: sha512-/imKNG4EbWNrVjoNC/1H5/9GFy+tqjGBHCaSsN+P2RnPqjsLmv6UD3Ej+Kj8nBWaRAwyk7kK5ZUc+OEatnTR3A==}
     hasBin: true
 
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
+
   jsonwebtoken@9.0.3:
     resolution: {integrity: sha512-MT/xP0CrubFRNLNKvxJ2BYfy53Zkm++5bX9dtuPbqAeQpTVe0MQTFhao8+Cp//EmJp244xt6Drw/GVEGCUj40g==}
     engines: {node: '>=12', npm: '>=6'}
@@ -1700,8 +1774,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -2158,8 +2231,7 @@ snapshots:
 
   depd@2.0.0: {}
 
-  detect-libc@2.1.2:
-    optional: true
+  detect-libc@2.1.2: {}
 
   didyoumean@1.2.2: {}
 
@@ -2387,6 +2459,8 @@ snapshots:
   iterare@1.2.1: {}
 
   jiti@1.21.7: {}
+
+  jose@6.3.1: {}
 
   jsonwebtoken@9.0.3:
     dependencies:
@@ -2754,7 +2828,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 22.20.8
-    optional: true
 
   side-channel-list@1.0.1:
     dependencies:
