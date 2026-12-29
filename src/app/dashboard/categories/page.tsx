@@ -61,7 +61,7 @@ export default function CategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">{copy.business.categoriesPanel.heading}</h1>
+        <h1 className="font-serif text-3xl tracking-tight text-foreground">{copy.business.categoriesPanel.heading}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{copy.business.categoriesPanel.subtitle}</p>
       </div>
       {error && <p role="alert" className="rounded-md bg-destructive/10 px-4 py-2 text-xs text-destructive">{error}</p>}

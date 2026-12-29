@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 import { apiRequest, ApiClientError } from '@/lib/api-client';
 import { getDictionary } from '@/lib/content';
 
@@ -33,26 +32,51 @@ export default function ActivityLogsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">{copy.business.auditPanel.heading}</h1>
+        <h1 className="font-serif text-3xl tracking-tight text-foreground">
+          {copy.business.auditPanel.heading}
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">{copy.business.auditPanel.subtitle}</p>
       </div>
-      {error && <p role="alert" className="rounded-md bg-destructive/10 px-4 py-2 text-xs text-destructive">{error}</p>}
+      {error && (
+        <p
+          role="alert"
+          className="rounded-md border border-destructive/25 bg-destructive/8 px-4 py-2.5 text-xs text-destructive"
+        >
+          {error}
+        </p>
+      )}
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground">{copy.business.auditPanel.empty}</p>
       ) : (
-        <div className="space-y-2">
-          {items.map((log) => (
-            <Card key={log._id}>
-              <CardContent className="flex flex-wrap items-center justify-between gap-2 py-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline">{log.actorRole}</Badge>
-                  <span className="font-mono text-foreground">{log.action}</span>
-                  <span className="text-muted-foreground">({log.resourceType})</span>
-                </div>
-                <span className="text-muted-foreground">{log.createdAt}</span>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-border bg-muted/40 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3">Timestamp</th>
+                  <th className="px-4 py-3">Action</th>
+                  <th className="px-4 py-3">Resource</th>
+                  <th className="px-4 py-3">Actor</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {items.map((log) => (
+                  <tr key={log._id}>
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-muted-foreground">
+                      {new Date(log.createdAt).toLocaleString()}
+                    </td>
+                    <td className="px-4 py-3 font-mono font-medium text-foreground">
+                      {log.action}
+                    </td>
+                    <td className="px-4 py-3 text-muted-foreground">{log.resourceType}</td>
+                    <td className="px-4 py-3">
+                      <Badge variant="outline">{log.actorRole}</Badge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

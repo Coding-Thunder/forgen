@@ -3,20 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --background: 40 20% 98%;
-  --foreground: 222 25% 12%;
-  --card: 0 0% 100%;
-  --card-foreground: 222 25% 12%;
-  --muted: 220 14% 94%;
-  --muted-foreground: 220 10% 42%;
-  --border: 220 13% 88%;
-  --primary: 222 32% 16%;
-  --primary-foreground: 40 20% 98%;
-  --accent: 28 72% 48%;
+  /* Warm Architectural Editorial Palette */
+  --background: 38 24% 96%;          /* Alabaster #F8F6F2 */
+  --foreground: 30 10% 9%;           /* Obsidian Charcoal #191714 */
+  --card: 0 0% 100%;                 /* Warm Paper White */
+  --card-foreground: 30 10% 9%;
+  --muted: 34 26% 92%;               /* Linen Sand #F1ECE5 */
+  --muted-foreground: 32 7% 36%;     /* Slate Umber #625C54 */
+  --border: 34 18% 85%;              /* Hairline Stone #DFD8CE */
+  --primary: 30 10% 10%;             /* Obsidian Ink */
+  --primary-foreground: 38 24% 97%;
+  --accent: 17 56% 46%;              /* Burnished Terracotta #B85A34 */
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 72% 45%;
+  --sage: 157 30% 28%;               /* Architectural Sage */
+  --destructive: 5 61% 41%;          /* Oxide Brick */
   --destructive-foreground: 0 0% 100%;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 html,
@@ -24,4 +26,15 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: hsl(var(--accent) / 0.18);
+  color: hsl(var(--foreground));
 }

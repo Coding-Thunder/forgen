@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 import { ERROR_CODES, PIPELINE_TYPES } from '@forge/shared';
-import { validateEnv } from '@/config/env';
+import { resetEnvCache, validateEnv } from '@/config/env';
 import { AiGateway, GeminiAIProvider, MockAIProvider } from '@/modules/ai/service';
 import { compositeSurfaceSharp } from '@/server/providers/surface-composite';
 import { AppError } from '@/server/security/app-error';
@@ -212,4 +212,58 @@ test('compositeSurfaceSharp produces pixel-accurate floor and wall homography PN
   assert.equal(tinyOut.mimeType, 'image/png');
   const tinyMeta = await sharp(tinyOut.imageBytes).metadata();
   assert.ok((tinyMeta.width ?? 0) >= 64 && (tinyMeta.height ?? 0) >= 64);
+});
+
+test('MockAIProvider supports deterministic success and simulated failure modes', async () => {
+  const sample = { bytes: new Uint8Array([1, 2, 3]), mimeType: 'image/png' as const };
+  const okGw = new AiGateway([new MockAIProvider()], 'mock', true);
+  const analysis = await okGw.analyzeImage(sample);
+  assert.equal(analysis.provider, 'mock');
+  assert.equal(analysis.usage.mocked, true);
+  const generated = await okGw.generateImage({
+    prompt: 'test',
+    pipelineType: PIPELINE_TYPES.OBJECT_EDIT,
+    categorySlug: 'furniture',
+    idempotencyKey: 'mock_ok_1',
+  });
+  assert.equal(generated.provider, 'mock');
+  assert.equal(generated.usage.mocked, true);
+
+  const failGw = new AiGateway([new MockAIProvider({ simulateFailure: true })], 'mock', true);
+  await assert.rejects(
+    () =>
+      failGw.editImage({
+        prompt: 'fail',
+        baseImage: sample,
+        pipelineType: PIPELINE_TYPES.OBJECT_EDIT,
+        categorySlug: 'furniture',
+        idempotencyKey: 'mock_fail_1',
+      }),
+    (err: unknown) => err instanceof AppError && err.code === ERROR_CODES.SERVICE_UNAVAILABLE,
+  );
+});
+
+test('getClientKey ignores X-Forwarded-For unless TRUST_PROXY=true', async () => {
+  const { getClientKey } = await import('@/server/security/rate-limit');
+  const req = new Request('https://telosforge.in/api/v1/health/live', {
+    headers: { 'x-forwarded-for': '203.0.113.9' },
+  });
+  const saved = { ...process.env };
+  try {
+    process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/forge_test';
+    process.env.JWT_ACCESS_SECRET = 'a'.repeat(40);
+    process.env.JWT_REFRESH_SECRET = 'b'.repeat(40);
+    process.env.JWT_ADMIN_ACCESS_SECRET = 'c'.repeat(40);
+    process.env.JWT_ADMIN_REFRESH_SECRET = 'd'.repeat(40);
+    process.env.TRUST_PROXY = 'false';
+    resetEnvCache();
+    assert.equal(getClientKey(req), 'direct');
+
+    process.env.TRUST_PROXY = 'true';
+    resetEnvCache();
+    assert.equal(getClientKey(req), '203.0.113.9');
+  } finally {
+    process.env = saved;
+    resetEnvCache();
+  }
 });

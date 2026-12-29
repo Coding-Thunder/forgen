@@ -20,13 +20,24 @@ const membershipsRepo = new BaseTenantScopedRepository<IMembership>(getMembershi
 export async function listMembers(ctx: TenantContext) {
   await connectMongo();
   const members = await membershipsRepo.findMany(ctx, {}, { sort: { createdAt: 1 } });
-  return members.map((m) => ({
-    id: m._id.toString(),
-    tenantId: m.tenantId.toString(),
-    userId: m.userId.toString(),
-    roleId: m.roleId.toString(),
-    status: m.status,
-  }));
+  const userIds = members.map((m) => m.userId);
+  const users = await getUserModel()
+    .find({ _id: { $in: userIds } }, { name: 1, email: 1 })
+    .lean()
+    .exec();
+  const userMap = new Map(users.map((u) => [u._id.toString(), u]));
+  return members.map((m) => {
+    const user = userMap.get(m.userId.toString());
+    return {
+      id: m._id.toString(),
+      tenantId: m.tenantId.toString(),
+      userId: m.userId.toString(),
+      name: user?.name ?? null,
+      email: user?.email ?? null,
+      roleId: m.roleId.toString(),
+      status: m.status,
+    };
+  });
 }
 
 export async function addMember(

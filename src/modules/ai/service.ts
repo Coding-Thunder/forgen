@@ -19,7 +19,20 @@ export class MockAIProvider implements AIProvider {
   readonly name = 'mock';
   readonly isMock = true;
 
+  constructor(private readonly options: { simulateFailure?: boolean } = {}) {}
+
+  private assertNotSimulatedFailure(): void {
+    if (this.options.simulateFailure) {
+      throw new AppError(
+        ERROR_CODES.SERVICE_UNAVAILABLE,
+        'Simulated mock AI failure (no external AI call performed).',
+        503,
+      );
+    }
+  }
+
   async analyzeImage(input: ImageInput): Promise<AnalysisResult> {
+    this.assertNotSimulatedFailure();
     return {
       provider: this.name,
       model: 'mock-vision-v1',
@@ -35,6 +48,7 @@ export class MockAIProvider implements AIProvider {
   }
 
   async generateImage(input: GenerationInput): Promise<GenerationResult> {
+    this.assertNotSimulatedFailure();
     return {
       provider: this.name,
       model: 'mock-image-v1',
@@ -47,6 +61,7 @@ export class MockAIProvider implements AIProvider {
   }
 
   async editImage(input: ImageEditInput): Promise<GenerationResult> {
+    this.assertNotSimulatedFailure();
     return {
       provider: this.name,
       model: 'mock-edit-v1',

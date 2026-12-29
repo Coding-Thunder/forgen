@@ -49,7 +49,7 @@ export default function NotificationsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">{copy.business.notificationsPanel.heading}</h1>
+          <h1 className="font-serif text-3xl tracking-tight text-foreground">{copy.business.notificationsPanel.heading}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{copy.business.notificationsPanel.subtitle}</p>
         </div>
         {data && <Badge variant="accent">{copy.business.notificationsPanel.unreadLabel}: {data.unreadCount}</Badge>}

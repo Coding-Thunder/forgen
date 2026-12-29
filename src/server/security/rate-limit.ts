@@ -51,9 +51,14 @@ export function enforceRateLimit(key: string): void {
 }
 
 export function getClientKey(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    return forwarded.split(',')[0]?.trim() || 'unknown';
+  const env = getEnv();
+  if (env.TRUST_PROXY) {
+    const forwarded = request.headers.get('x-forwarded-for');
+    if (forwarded) {
+      return forwarded.split(',')[0]?.trim() || 'unknown';
+    }
+    const realIp = request.headers.get('x-real-ip')?.trim();
+    if (realIp) return realIp;
   }
-  return request.headers.get('x-real-ip')?.trim() || 'local';
+  return 'direct';
 }
