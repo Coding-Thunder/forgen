@@ -11,13 +11,13 @@
 *secret*.json
 service-account*.json
 
-# Uploaded images, generated assets & local storage
-uploads/
-storage/
-generated/
-data/
-tmp/
-temp/
+# Uploaded images, generated assets & local storage (root-anchored so src/server/storage/ is tracked)
+/uploads/
+/storage/
+/generated/
+/data/
+/tmp/
+/temp/
 *.upload
 
 # Python virtual environments & caches
@@ -43,7 +43,7 @@ playwright-report/
 test-results/
 
 # Logs
-logs/
+/logs/
 *.log
 npm-debug.log*
 pnpm-debug.log*
