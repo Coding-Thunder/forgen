@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ['mongoose', 'sharp'],
+  experimental: {
+    webpackMemoryOptimizations: true,
+    cpus: 1,
+  },
   webpack(config, { dev }) {
     if (dev) {
       // Pre-compiled CommonJS workspace packages live outside node_modules via pnpm symlinks.
